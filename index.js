@@ -5,7 +5,7 @@ const { randomUUID } = require("node:crypto");
 let productos = [            // ← 1. se llamaba "producto"; los resolvers usan "productos"
     {
         id: randomUUID(),
-        nombre: "laptop",
+        nombre: "laptophp",
         precio: 1000,
         stock: 25
     },
