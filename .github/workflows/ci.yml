@@ -1,0 +1,26 @@
+name: Ci - API GRAPHQL
+
+on:
+    push:
+        branches: [main] 
+    pull_request:
+        branches: [main]
+jobs:
+    validar:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Descargar código
+              uses: actions/checkout@v4
+            
+            - name: Configurar Node Js
+              uses: actions/setup-node@v4
+              with:
+                node-version: 22
+                cache: npm
+
+            - name: Instalar Dependencias
+              run: npm ci
+
+            - name: Realizar Validación
+              run: npm run check
